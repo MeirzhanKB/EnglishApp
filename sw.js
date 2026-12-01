@@ -1,4 +1,4 @@
-const C="english-v11",A="english-audio";
+const C="english-v12",A="english-audio";
 self.addEventListener("install",e=>{self.skipWaiting()});
 /* на этом адресе могут жить и другие приложения: удаляем только свои старые кэши */
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^english-v\d+$/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
